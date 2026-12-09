@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navigasi Multi Tujuan — Kampus ITS Sukolilo</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+
+    <div class="wadah-aplikasi">
+
+        <header class="kepala-aplikasi">
+      <div class="kepala-kiri">
+        <span class="ikon-kembali-header" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="19" r="3"></circle>
+            <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path>
+            <circle cx="18" cy="5" r="3"></circle>
+          </svg>
+        </span>
+        <div class="judul-header-grup">
+          <h1 class="judul-aplikasi">Navigasi Multi Tujuan</h1>
+          <span class="subjudul-matkul">Kampus ITS Sukolilo</span>
+        </div>
+      </div>
+
+      <div class="kepala-kanan">
+        <button type="button" class="tombol-ikon-header" id="tombol-reset-header" title="Reset pilihan rute" aria-label="Reset pilihan rute">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+        </button>
+        <div class="lencana-pengguna" title="Struktur Data &amp; Analisa Algoritma">ITS</div>
+      </div>
+    </header>
+
+        <div class="badan-aplikasi">
+
+            <section class="panel-eksplorasi" id="panel-eksplorasi" aria-label="Panel navigasi dan belajar">
+        <div class="kepala-kolom">
+          <h2 class="judul-kolom" id="judul-panel-eksplorasi">Rute Saya</h2>
+          <div class="aksi-kepala-kolom">
+            <button type="button" class="tombol-ikon-kolom" id="tombol-info-panel" title="Info &amp; Petunjuk" aria-label="Buka Info &amp; Petunjuk">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+            </button>
+            <button type="button" class="tombol-ikon-kolom" id="tombol-tutup-eksplorasi" title="Sembunyikan panel" aria-label="Sembunyikan panel">
+              &times;
+            </button>
+          </div>
+        </div>
+
+                <nav class="tab-garis-bawah" aria-label="Mode panel">
+          <button type="button" class="tombol-tab aktif" data-tab="rute">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="19" r="3"></circle>
+              <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path>
+              <circle cx="18" cy="5" r="3"></circle>
+            </svg>
+            <span>Rute</span>
+          </button>
+          <button type="button" class="tombol-tab" data-tab="belajar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>Belajar</span>
+          </button>
+        </nav>
+
+                <div class="isi-tab isi-tab-rute" id="tab-rute">
+          <div class="area-scroll-rute">
+
+                        <div class="bagian-algoritma-rute">
+              <h3 class="judul-bagian">Algoritma Rute</h3>
+              <div class="kelompok-mode-rute">
+                <button type="button" class="tombol-mode-rute chip aktif" data-mode="urutan">
+                  <span class="chip-judul">Sesuai Urutan</span>
+                  <span class="chip-keterangan">Ikuti urutan pilihanmu</span>
+                </button>
+                <button type="button" class="tombol-mode-rute chip" data-mode="otomatis">
+                  <span class="chip-judul">Otomatis</span>
+                  <span class="chip-keterangan">Rute total terpendek</span>
+                </button>
+                <button type="button" class="tombol-mode-rute chip tombol-mode-bandingkan" data-mode="bandingkan">
+                  <span class="chip-judul">Bandingkan</span>
+                  <span class="chip-keterangan">Bandingkan urutan pilihan vs rute terpendek</span>
+                </button>
+              </div>
+            </div>
+
+                        <div class="garis-timeline">
+              <div class="langkah-timeline">
+                <span class="nomor-timeline lencana-biru" id="lencana-timeline-awal">S</span>
+                <div class="kartu-timeline kartu-awal" id="tampilan-titik-awal">
+                  <div class="baris-atas-kartu-timeline">
+                    <span class="label-kartu-timeline">Titik Awal</span>
+                  </div>
+                  <div class="teks-redup">Klik marker di peta</div>
+                </div>
+              </div>
+
+              <div class="wadah-tujuan-timeline" id="daftar-tujuan">
+                <div class="langkah-timeline">
+                  <span class="nomor-timeline nomor-kosong">1</span>
+                  <div class="kartu-timeline kartu-kosong">
+                    <div class="teks-petunjuk">Belum ada tujuan dipilih. Klik marker kedua dan seterusnya di peta.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+                    <div class="kaki-itinerari">
+            <button type="button" class="tombol-utama" id="tombol-hitung">Hitung Rute</button>
+            <button type="button" class="tombol-sekunder" id="tombol-reset">Reset</button>
+          </div>
+        </div>
+
+                <div class="isi-tab tersembunyi" id="tab-belajar">
+          <div class="kartu-belajar">
+            <h3 class="judul-belajar">Materi Struktur Data &amp; Algoritma</h3>
+            <p class="deskripsi-belajar">
+              Titik awal simulasi aktif:
+              <strong id="info-awal-belajar">Bundaran / Gerbang Utama ITS</strong>
+            </p>
+
+            <div class="kelompok-tombol-belajar">
+              <button type="button" class="tombol-belajar" id="tombol-belajar-graph">
+                <span class="nomor-belajar">1</span>
+                <span>Graph</span>
+              </button>
+              <button type="button" class="tombol-belajar" id="tombol-pohon">
+                <span class="nomor-belajar">2</span>
+                <span>Tree</span>
+              </button>
+              <button type="button" class="tombol-belajar" id="tombol-bfs">
+                <span class="nomor-belajar">3</span>
+                <span>BFS (Breadth-First Search)</span>
+              </button>
+              <button type="button" class="tombol-belajar" id="tombol-dfs">
+                <span class="nomor-belajar">4</span>
+                <span>DFS (Depth-First Search)</span>
+              </button>
+              <button type="button" class="tombol-belajar" id="tombol-belajar-greedy">
+                <span class="nomor-belajar">5</span>
+                <span>Greedy Algorithm</span>
+              </button>
+              <button type="button" class="tombol-belajar" id="tombol-belajar-dijkstra">
+                <span class="nomor-belajar">6</span>
+                <span>Dijkstra</span>
+              </button>
+            </div>
+
+            <button type="button" class="tombol-sekunder" id="tombol-bersihkan-belajar">
+              Bersihkan Visualisasi
+            </button>
+          </div>
+
+          <div class="bagian-panel">
+            <h3 class="judul-bagian" id="judul-hasil-belajar">Penjelasan &amp; Urutan</h3>
+            <div class="kotak-urutan-belajar" id="hasil-urutan-belajar">
+              Pilih salah satu dari 6 topik di atas untuk melihat penjelasan dan visualisasinya di peta kampus.
+            </div>
+          </div>
+
+          <div class="bagian-panel tersembunyi" id="wadah-pohon-belajar">
+            <h3 class="judul-bagian" id="judul-kode-belajar">Struktur Pohon (BFS Tree)</h3>
+            <pre class="kotak-pohon" id="hasil-pohon-belajar"></pre>
+          </div>
+        </div>
+
+                <div class="isi-tab tersembunyi" id="tab-info">
+          <div class="kartu-info">
+            <h3 class="judul-belajar">Cara Menggunakan</h3>
+            <ol class="daftar-petunjuk-info">
+              <li>Klik satu marker di peta untuk menentukan <strong>Titik Awal (S)</strong>.</li>
+              <li>Klik beberapa marker berikutnya untuk menambah <strong>Daftar Tujuan</strong>. Klik lagi jika ingin membatalkan.</li>
+              <li>Pilih mode <strong>Sesuai Urutan</strong>, <strong>Otomatis</strong>, atau <strong>Bandingkan</strong>, lalu tekan <strong>Hitung Rute</strong>.</li>
+              <li>Klik kanan marker di peta untuk melihat detail lokasi dan tombol aksi cepatnya.</li>
+              <li>Buka tab <strong>Belajar</strong> untuk mempelajari Graph, Tree, BFS, DFS, Greedy, dan Dijkstra.</li>
+            </ol>
+          </div>
+
+          <div class="kartu-info">
+            <h3 class="judul-belajar">Arti Warna Marker</h3>
+            <ul class="daftar-legenda">
+              <li><span class="titik-legenda legenda-biru-pin">S</span> Pin biru: Titik awal keberangkatan</li>
+              <li><span class="titik-legenda legenda-oranye">1</span> Lingkaran oranye: Titik tujuan bernomor</li>
+              <li><span class="titik-legenda legenda-biru"></span> Lingkaran biru: Lokasi tersedia di kampus</li>
+              <li><span class="titik-legenda legenda-bergerak"></span> Buletan bergerak: Objek penelusur rute</li>
+              <li><span class="titik-legenda legenda-ungu">1</span> Lingkaran ungu: Visualisasi Mode Belajar</li>
+            </ul>
+          </div>
+
+          <button type="button" class="tombol-sekunder" id="tombol-kembali-dari-info">
+            Kembali ke Rute
+          </button>
+        </div>
+
+      </section>
+
+            <main class="area-peta">
+
+                <button type="button" class="tombol-buka-panel tersembunyi" id="tombol-buka-panel" title="Tampilkan panel">
+          &rsaquo;|
+        </button>
+
+                <div class="pengalih-peta" role="group" aria-label="Mode tampilan peta">
+          <button type="button" class="tombol-gaya-peta aktif" data-layer="peta" id="btn-layer-peta">Peta</button>
+          <button type="button" class="tombol-gaya-peta" data-layer="satelit" id="btn-layer-satelit">Satelit</button>
+        </div>
+
+                <div class="kontrol-peta-bawah">
+          <button type="button" class="tombol-kontrol-peta tombol-pusat-peta" id="tombol-pusat-peta" title="Pusatkan peta ke Kampus ITS" aria-label="Pusatkan peta ke Kampus ITS">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path>
+            </svg>
+          </button>
+          <div class="kelompok-zoom-peta">
+            <button type="button" class="tombol-kontrol-peta" id="tombol-zoom-masuk" title="Perbesar peta" aria-label="Perbesar peta">+</button>
+            <button type="button" class="tombol-kontrol-peta" id="tombol-zoom-keluar" title="Perkecil peta" aria-label="Perkecil peta">&minus;</button>
+          </div>
+        </div>
+
+                <div id="peta"></div>
+
+      </main>
+
+            <aside class="kolom-hasil tersembunyi" id="kolom-hasil" aria-label="Ringkasan dan hasil rute"></aside>
+
+    </div>
+  </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js?v=4"></script>
+  <script src="js/algoritma.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
+</body>
+</html>
